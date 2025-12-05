@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Project </title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Funnel+Sans:ital,wght@0,300..800;1,300..800&family=Noto+Serif:ital,wght@0,700;1,600&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;1,400;1,500;1,700&family=Rubik:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+
+        /* !start  Project */
+        body{
+            background-color: #30382F;
+        }
+/* !start  Project */
+.title-Project{
+     margin-top: 5rem;
+    color:#FFFBDF;
+    text-align: center;
+    margin-bottom: 20px;
+}
+.title-Project span{
+    color: #E87A64;
+}
+
+.card {
+  position: relative; 
+  width: 350px;
+  height: 250px;
+  border-radius: 25px;
+  overflow: hidden; 
+  cursor: pointer;
+  box-shadow: 0 10px 20px rgba(240, 239, 239, 0.2);
+}
+
+.card img {
+  position: absolute;
+  width: 300px; 
+  height: 200px;
+  border-radius: 25px;
+}
+
+.card-content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.8); 
+  opacity: 0;
+  color: white;
+  text-align: center;
+  transition: opacity 0.4s ease-in-out, transform 0.4s ease-in-out;
+  padding: 10px;
+  width: 80%; 
+}
+
+.card:hover img {
+  opacity: 0.2; 
+}
+
+.card:hover .card-content {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1); 
+}
+.card-title {
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.card-text {
+  font-size: 14px;
+  line-height: 1.4;
+  margin-bottom: 10px;
+}
+
+.card-icon a{
+  font-size: 30px;
+  border-radius: 50%;
+  color: #E87A64;
+}
+
+
+ /* Medium screens */
+  @media (min-width:992px){
+    .content4{
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    gap: 2rem;
+    }
+ .card{
+      width: 350px;
+      height: 250px;
+    }
+ .card img {
+    width: 255px; 
+    height: 195px;
+}
+
+  }
+    /* Large screens */
+@media (min-width:1200px){
+ .content4{
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    gap: 6rem;
+
+    }
+ .card{
+   width: 350px;
+  height: 250px;
+    }
+ .card img {
+  width: 300px; 
+  height: 200px;
+    
+}
+}
+
+.content{
+     margin-top: 40px;
+     display: flex;
+     justify-content: center;
+     margin-bottom: 20px;
+}
+.button2 .btn{
+    width: 200px;
+    border: solid 2px #FFFBDF;
+    border-radius: 30px;
+    background-color: #FFFBDF;
+    color: #30382F;
+    text-align: center;
+    transition:0.5s;
+   letter-spacing: 1px;
+    
+}
+.btn:hover{
+      transform: scale(1.3); 
+     letter-spacing: 5px;
+}
+
+/*!end  Project */
+
+    </style>
+ 
+</head>
+<body>
+ <!-- !start  Project-->
+
+     <div class="title-Project"  id="Project">
+        <h2 style="color: antiquewhite;">Latest  <span>Project</span> </h2>
+     </div>
+
+   <div class="content4">
+
+          <div class="card">
+            <img src="css/image/كهرباْء.jpg" alt="Profile sport image">
+            <div class="card-content">
+              <h2 class="card-title">Profile AQUA</h2>
+              <p class="card-text">
+                To view project details or other projects, click on the button
+              </p>
+              <div class="card-icon">
+                <a href="https://abdo-sliman.github.io/AQUA/"><i class="fas fa-external-link-alt"></i></a>
+              </div>
+            </div>
+          </div>
+
+           <div class="card">
+            <img src="css/image/كافيه.jpg" alt="Profile sport image">
+            <div class="card-content">
+              <h2 class="card-title">Profile Caffee Trend</h2>
+              <p class="card-text">
+                To view project details or other projects, click on the button
+              </p>
+              <div class="card-icon">
+                <a href="https://abdo-sliman.github.io/cafe/"><i class="fas fa-external-link-alt"></i></a>
+              </div>
+            </div>
+          </div>
+
+           <div class="card">
+            <img src="css/image/نقود الالكترونيه.jpg" alt="Profile sport image">
+            <div class="card-content">
+              <h2 class="card-title">Profile Future Economy</h2>
+              <p class="card-text">
+                To view project details or other projects, click on the button
+              </p>
+              <div class="card-icon">
+                <a href="https://cosmic-selkie-99f253.netlify.app/"><i class="fas fa-external-link-alt"></i></a>
+              </div>
+            </div>
+          </div>
+
+   </div>
+
+   
+   <div class="content4">
+    
+             <div class="card">
+            <img src="css/image/نظام.jpg" alt="Profile sport image">
+            <div class="card-content">
+              <h2 class="card-title"> clients management system</h2>
+              <p class="card-text">
+                To view project details or other projects, click on the button
+              </p>
+              <div class="card-icon">
+                <a href="system.html"><i class="fas fa-external-link-alt"></i></a>
+              </div>
+            </div>
+          </div>
+
+     <div class="card">
+            <img src="css/image/الجيم.jpg" alt="Profile sport image">
+            <div class="card-content">
+              <h2 class="card-title">Profile Eldeeb Gym</h2>
+              <p class="card-text">
+                To view project details or other projects, click on the button
+              </p>
+              <div class="card-icon">
+                <a href="https://abdo-sliman.github.io/Eldeeb-Gym/"><i class="fas fa-external-link-alt"></i></a>
+              </div>
+            </div>
+          </div>
+
+           <div class="card">
+            <img src="css/image/تليفون.jpg" alt="Profile sport image">
+            <div class="card-content">
+              <h2 class="card-title">Profile iphone </h2>
+              <p class="card-text">
+                To view project details or other projects, click on the button
+              </p>
+              <div class="card-icon">
+                <a href="https://cozy-biscochitos-2aa878.netlify.app"><i class="fas fa-external-link-alt"></i></a>
+              </div>
+            </div>
+          </div>
+
+   </div>
+<div class="content">
+      <div class="button2">
+    <button class="btn" onclick="myalert()"> EXIT </button>
+  </div>
+
+</div>
+   
+
+
+   <!-- start java script -->
+ <script>
+  function myalert(){
+    alert("شكرًا لزيارتك  موقعى واتمنا أن يكون  قد نال إعجابك نتشرف بزيارتكم مرة أخرى .");
+    window.location.href="index.html";
+  }
+</script>
+<!-- end java script-->
+
+    <!-- !end  Project-->
+
+
+</body>
+</html>
+

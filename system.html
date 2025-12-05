@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>system</title>
+    <link rel="stylesheet" href="./css/all.min.css">
+</head>
+<style>
+
+*{
+    margin: 0;
+    padding: 0;
+}
+body{
+    background-color: #222;
+    color: #fff;
+    font-family: system-ui;
+
+}
+.crud{
+    width: 80%;
+    margin: auto;
+}
+
+.head{
+    text-align: center;
+    text-transform: uppercase;
+    margin: 15px 0;
+}
+
+input{
+    width: 100%;
+    height: 30px;
+    outline: none;
+    border: none;
+    background-color: #111;
+    margin: 4px 0;
+    border-radius: 4px;
+    padding: 4px;
+    color: #fff;
+}
+input:focus{
+    background-color: #000;
+    transform: scale(1.1);
+}
+.price input{
+    width: 19%;
+}
+
+#total{
+    background-color: #a00d02;
+    padding: 5px 2px;
+    border-radius: 4px;
+}
+#total::before{
+    content: 'Total: ';
+}
+
+button{
+    width: 100%;
+    height: 30px;
+    border: none;
+    cursor: pointer;
+    background-color: #310044;
+    color: #fff;
+    border-radius: 20px;
+    transition: 0.5s;
+}
+button:hover{
+    background-color: #51025f;
+    letter-spacing: 1px;
+}
+
+.btnSearch{
+    display: flex;
+    justify-content: space-between;
+}
+.btnSearch button{
+    width: 45%;
+}
+#deleteAll{
+    margin: 20px 0;
+}
+table{
+    width: 100%;
+    text-align: center;
+    margin: 10px 0;
+}
+
+table th{
+    text-transform: uppercase;
+}
+th,td{
+    padding: 5px;
+}
+
+
+
+footer .end-section{
+    margin-top: 50px;
+    padding-top: 15px;
+    padding-bottom: 15px;
+    background-color: #111;
+ }
+ footer .info{
+    margin-right: 132px;
+    font-weight: 600;
+    text-align: center;
+ }
+footer .designed{
+    margin-right: 100px;
+    font-weight: 600;
+    text-align: center;
+
+ }
+footer .designed span{
+    color:#8a06a0;
+ } 
+
+
+
+
+
+</style>
+<body>
+       <!-- start crud -->
+  <div class="crud">
+
+    <!-- start head -->
+    <div class="head">
+        <h2> el eman</h2>
+        <p>clients management system</p>
+    </div> <!-- end head -->
+
+     <!-- start  inputs-->
+    <div class="inputs">
+        <input type="text" placeholder="name" id="name">
+         <div class="price">
+            <input onkeyup="getTotal()" type="number" placeholder="price" id="price">
+            <input onkeyup="getTotal()" type="number" placeholder="paid" id="paid">
+            <input onkeyup="getTotal()" type="number" placeholder="return" id="returns">
+            <input onkeyup="getTotal()" type="number" placeholder="discount" id="discount">
+            <small id="total"></small>
+         </div>
+         <input type="text" placeholder="history" id="history">
+         <input type="number" placeholder="count" id="count">
+         <input type="text" placeholder="category" id="category">
+         <button id="submit">Create</button>
+
+    </div> <!-- end inputs -->
+
+    <!-- start  outputs-->
+    <div class="outputs">
+        <div class="searchBlock">
+            <input onkeyup="searchData(this.value)" type="text" placeholder="search" id="search">
+            <div class="btnSearch">
+                <button onclick="getsearchMood(this.id)" id="searchName">Search By Name</button>
+                <button onclick="getsearchMood(this.id)" id="searchCategory">Search By Category</button>
+            </div>
+        </div>
+        <div id="deleteAll">
+            
+        </div>
+   
+        <!-- start  table-->
+        <table>
+            <tr>
+                <th>id</th>
+                <th>name</th>
+                <th>price</th>
+                <th>paid</th>
+                <th>return</th>
+                <th>discount</th>
+                <th>total</th>
+                <th>history</th>
+                <th>category</th>
+                <th>update</th>
+                <th>delete</th>
+            </tr>
+            <tbody  id="tbody">
+             
+            </tbody>
+          
+        </table>  <!-- end  table-->
+    
+    </div>   <!-- end  outputs-->
+</div>     <!-- end crud -->
+  <footer>
+    <div class="end-section">
+        <div class="info">2024 &copy; ELEMAN </div> 
+        <div class="designed"> All Rights Reserved Programmed With All Love💗<span>By Abdo Soliman</span></div>
+    </div>
+    </div>
+  </footer> 
+
+
+
+    <script>
+
+        let name =document.getElementById("name");
+let price =document.getElementById("price");
+let paid =document.getElementById("paid");
+let returns =document.getElementById("returns");
+let discount =document.getElementById("discount");
+let total =document.getElementById("total");
+let history =document.getElementById("history");
+let count =document.getElementById("count");
+let category =document.getElementById("category");
+let submit =document.getElementById("submit");
+ 
+let mood = "create";
+let tmp;
+
+// document.getElementById("toggleMode").onclick = () => {
+//     document.body.classList.toggle("dark-theme");
+// } 
+//get total
+function getTotal(){
+    if(price.value != ''){
+        let result = +price.value - (+paid.value + +returns.value + +discount.value);
+        total.innerHTML = result;
+        total.style.background = "#040";
+    }else{
+        total.innerHTML = "";
+        total.style.background = "#a00d02";  
+    }
+} 
+
+
+// create client ###
+
+let datapro;
+if(localStorage.clint != null){
+    datapro = JSON.parse(localStorage.clint)
+}else{
+    datapro = [];
+}
+
+
+submit.onclick = function(){
+    let nowclint ={
+        name:name.value.toLowerCase(),
+        price:price.value,
+        paid:paid.value,
+        returns:returns.value,
+        discount:discount.value,
+        total:total.innerHTML,
+        history:history.value,
+        count:count.value,
+        category:category.value.toLowerCase(),
+    }
+    //  count && update
+  
+    if(name.value !='' 
+      && price.value != '' 
+      && category.value != ''
+    && nowclint.count <= 100){
+          //Create 
+        if(mood === "create"){
+            if(nowclint.count > 1){
+                for(let i = 0; i < nowclint.count; i++){
+                    datapro.push(nowclint);
+                }
+            }else{
+                datapro.push(nowclint);
+            }
+        // update
+        }else{
+            datapro[tmp] = nowclint;
+            mood = "create";
+            submit.innerHTML = "Create";
+            count.style.display ="block";
+    
+        }
+        clearData()
+    }
+
+
+    // save localStorage
+    localStorage.setItem('clint',     JSON.stringify(datapro)    )
+    
+    showData()
+}
+
+// clear inputs
+function clearData(){
+    name.value = '';
+    price.value = '';
+    paid.value = '';
+    returns.value = '';
+    discount.value = '';
+    total.innerHTML = '';
+    history.value = '';
+    count.value = '';
+    category.value = '';
+}
+
+// read
+
+function showData(){
+    getTotal()
+    let table = '';
+    for(let i = 0; i < datapro.length; i++){
+        table += `
+        <tr>
+             <td>${i+1}</td>
+             <td>${datapro[i].name}</td>
+             <td>${datapro[i].price}</td>
+             <td>${datapro[i].paid}</td>
+             <td>${datapro[i].returns}</td>
+             <td>${datapro[i].discount}</td>
+             <td>${datapro[i].total}</td>
+             <td>${datapro[i].history}</td>
+             <td> ${datapro[i].category}</td>
+             <td><button onclick= "updateData(${i})" id="update">update</button></td>
+             <td> <button  onclick="deleteData(${i})"  id="delete">delete</button></td>
+             
+         </tr>
+     `;
+    }
+    document.getElementById('tbody').innerHTML = table;
+    let btndelete = document.getElementById("deleteAll");
+    if(datapro.length > 0){
+        btndelete.innerHTML =`
+         <button onclick = "deleteAll()">delete All (${datapro.length})</button>
+        ` 
+    }else{
+        btndelete.innerHTML =``; 
+    }
+}
+showData()
+
+//  delete 
+function deleteData(i){
+    datapro.splice(i,1);
+    localStorage.clint = JSON.stringify(datapro);
+    showData()
+}
+ function deleteAll(){
+    localStorage.clear();
+    datapro.splice(0)
+    showData()
+ }
+
+//  update
+
+function updateData(i){
+    name.value = datapro[i].name;
+    price.value = datapro[i].price;
+    paid.value = datapro[i].paid;
+    returns.value = datapro[i].returns;
+    discount.value = datapro[i].discount;
+    getTotal();
+    count.style.display = `none`;
+    history.value = datapro[i].history;
+    category.value = datapro[i].category;
+    submit.innerHTML = `Update`;
+    mood = "update";
+    tmp = i;
+    scroll({
+        top:0,
+        behavior:"smooth",
+    })
+}
+
+
+
+// searsch
+let searchMood = "name";
+// #1
+function getsearchMood(id){
+    let search = document.getElementById("search");
+    if(id == "searchName"){
+        searchMood = "name"
+       
+    }else{
+        searchMood = "category";
+       
+    }
+     search.placeholder ="Search By " + searchMood;
+     search.focus()
+     search.value = "";
+     showData()
+}
+// #2
+function searchData(value){
+    let table =``;
+    for(let i = 0; i < datapro.length; i++){
+    if(searchMood == "name"){
+       
+            if(datapro[i].name.includes(value.toLowerCase())){
+                table += `
+                <tr>
+                     <td>${i}</td>
+                     <td>${datapro[i].name}</td>
+                     <td>${datapro[i].price}</td>
+                     <td>${datapro[i].paid}</td>
+                     <td>${datapro[i].returns}</td>
+                     <td>${datapro[i].discount}</td>
+                     <td>${datapro[i].total}</td>
+                     <td>${datapro[i].history}</td>
+                     <td> ${datapro[i].category}</td>
+                     <td><button onclick= "updateData(${i})" id="update">update</button></td>
+                     <td> <button  onclick="deleteData(${i})"  id="delete">delete</button></td>
+                     
+                 </tr>
+             `;
+
+            }
+        }
+
+    else{
+            if(datapro[i].category.includes(value.toLowerCase())){
+                table += `
+                <tr>
+                     <td>${i}</td>
+                     <td>${datapro[i].name}</td>
+                     <td>${datapro[i].price}</td>
+                     <td>${datapro[i].paid}</td>
+                     <td>${datapro[i].returns}</td>
+                     <td>${datapro[i].discount}</td>
+                     <td>${datapro[i].total}</td>
+                     <td>${datapro[i].history}</td>
+                     <td> ${datapro[i].category}</td>
+                     <td><button onclick= "updateData(${i})" id="update">update</button></td>
+                     <td> <button  onclick="deleteData(${i})"  id="delete">delete</button></td>
+                     
+                 </tr>
+             `;
+
+            }
+        }
+
+    }
+    document.getElementById('tbody').innerHTML = table;
+}
+
+// clean data
+
+
+
+
+
+    </script>
+</body>
+</html>
